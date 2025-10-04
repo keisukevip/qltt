@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        // Add global notification bell to Filament admin
+        \Filament\Facades\Filament::serving(function () {
+            \Filament\Notifications\Livewire\Notifications::class;
+        });
+    }
+}
